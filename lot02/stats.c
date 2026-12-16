@@ -18,7 +18,7 @@ static int verifier(const uint8_t *img, int largeur, int hauteur, const void *so
     return LOT02_OK;
 }
 
-/* Cours 02, luminance (brillance) : moyenne des niveaux de gris. */
+/* Cours 02, p.3 : luminance (brillance) = moyenne de tous les pixels de l'image. */
 int luminance(const uint8_t *img, int largeur, int hauteur, double *l)
 {
     size_t n;
@@ -37,7 +37,7 @@ int luminance(const uint8_t *img, int largeur, int hauteur, double *l)
     return LOT02_OK;
 }
 
-/* Cours 02, contraste : ecart-type des niveaux de gris (division par Nbp, comme np.std). */
+/* Cours 02, p.4 : contraste = ecart-type des niveaux de gris (division par Nbp, comme np.std). */
 int contraste_ecart_type(const uint8_t *img, int largeur, int hauteur, double *c)
 {
     double moyenne;
@@ -59,7 +59,10 @@ int contraste_ecart_type(const uint8_t *img, int largeur, int hauteur, double *c
     return LOT02_OK;
 }
 
-/* Contraste de Michelson : (max - min) / (max + min) ; 0 pour une image noire. */
+/*
+ * Cours 02, p.4 : contraste = variation entre niveaux de gris min et max.
+ * Forme retenue : Michelson (max - min) / (max + min) ; 0 pour une image noire.
+ */
 int contraste_min_max(const uint8_t *img, int largeur, int hauteur, double *c)
 {
     uint8_t min;
@@ -78,7 +81,7 @@ int contraste_min_max(const uint8_t *img, int largeur, int hauteur, double *c)
     return LOT02_OK;
 }
 
-/* Dynamique : plus petite et plus grande valeur presentes dans l'image. */
+/* Cours 02, p.2 : dynamique = [valeur_min, valeur_max]. */
 int dynamique(const uint8_t *img, int largeur, int hauteur, uint8_t *min, uint8_t *max)
 {
     size_t n;

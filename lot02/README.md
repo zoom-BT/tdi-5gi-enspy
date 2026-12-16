@@ -9,19 +9,24 @@ Ce lot couvre les fonctions attribuées à M02 dans le README et `docs/repartiti
 
 Toutes sont déclarées dans `histogramme.h`, avec leurs paramètres et leur valeur de retour.
 
-| Fonction | Fichier | Formule / rôle |
-|---|---|---|
-| `histogramme` | `histogramme.c` | H(k) = nombre de pixels de valeur k (1 à 256 classes) |
-| `histogramme_rvb` | `histogramme.c` | histogramme de chaque canal R, V, B |
-| `histogramme_normalise` | `histogramme.c` | hn(k) = H(k) / Nbp |
-| `histogramme_cumule` | `histogramme.c` | C(i) = somme_{j<=i} hn(j), avec C(255) = 1 exactement |
-| `egalisation` | `histogramme.c` | f'(x,y) = C(f(x,y)) * 255 |
-| `egalisation_locale` | `histogramme.c` | même formule avec l'histogramme de la fenêtre n x n centrée sur le pixel |
-| `specification_histogramme` | `histogramme.c` | k devient le plus petit j tel que C_cible(j) >= C_src(k) |
-| `luminance` | `stats.c` | moyenne des pixels |
-| `contraste_ecart_type` | `stats.c` | écart-type de population des niveaux de gris |
-| `contraste_min_max` | `stats.c` | contraste de Michelson (max - min) / (max + min) |
-| `dynamique` | `stats.c` | valeurs min et max |
+| Fonction | Fichier | Formule / rôle | Cours 02 |
+|---|---|---|---|
+| `histogramme` | `histogramme.c` | H(k) = nombre de pixels de valeur k (1 à 256 classes) | p.1 |
+| `histogramme_rvb` | `histogramme.c` | histogramme de chaque canal R, V, B | p.1 |
+| `histogramme_normalise` | `histogramme.c` | hn(k) = H(k) / Nbp | p.20, étape 2 |
+| `histogramme_cumule` | `histogramme.c` | C(i) = somme_{j<=i} hn(j), avec C(255) = 1 exactement | p.20, étape 3 |
+| `egalisation` | `histogramme.c` | f'(x,y) = C(f(x,y)) * 255 | p.20, étape 4 (exemples p.19, 21, 22) |
+| `egalisation_locale` | `histogramme.c` | même formule avec l'histogramme de la fenêtre n x n centrée sur le pixel | p.23 (fenêtre 7x7) |
+| `specification_histogramme` | `histogramme.c` | k devient le plus petit j tel que C_cible(j) >= C_src(k) | p.15 (mention seule) |
+| `luminance` | `stats.c` | moyenne des pixels | p.3 |
+| `contraste_ecart_type` | `stats.c` | écart-type de population des niveaux de gris | p.4 |
+| `contraste_min_max` | `stats.c` | contraste de Michelson (max - min) / (max + min) | p.4 |
+| `dynamique` | `stats.c` | valeurs min et max | p.2 |
+
+Les pages sont celles du PDF « 02-Traitement de base ». Le numéro imprimé sur chaque diapositive
+vaut un de plus (la page 20 du PDF porte le numéro 21). La spécification d'histogramme n'a pas
+de formule dans le cours : elle n'y est citée que comme menu CVIPTools. La méthode utilisée est
+celle de Gonzalez et Woods, ouvrage cité dans le cours.
 
 ## Compilation et tests
 

@@ -55,7 +55,7 @@ static void appliquer_lut(const uint8_t *img, size_t n, const uint8_t *lut, uint
 
 /* ---------- histogramme ---------- */
 
-/* Cours 02, histogramme : H(k) = nombre de pixels de niveau k. */
+/* Cours 02, p.1 : H(k) = nombre de pixels de l'image ayant la valeur k. */
 int histogramme(const uint8_t *img, int largeur, int hauteur, int n_niveaux, uint64_t *h)
 {
     size_t i;
@@ -118,7 +118,7 @@ int histogramme_rvb(const uint8_t *img_rvb, int largeur, int hauteur, int n_nive
 
 /* ---------- histogramme normalise et cumule ---------- */
 
-/* hn(k) = H(k) / Nbp : probabilite qu'un pixel pris au hasard vaille k. */
+/* Cours 02, p.20, etape 2 : hn(k) = H(k) / Nbp. */
 int histogramme_normalise(const uint8_t *img, int largeur, int hauteur, double *hn)
 {
     uint64_t h[LOT02_NIVEAUX];
@@ -140,7 +140,7 @@ int histogramme_normalise(const uint8_t *img, int largeur, int hauteur, double *
     return LOT02_OK;
 }
 
-/* C(i) = somme_{j <= i} hn(j), calcule sur les effectifs entiers. */
+/* Cours 02, p.20, etape 3 : C(i) = somme_{j <= i} hn(j), calcule sur les effectifs entiers. */
 int histogramme_cumule(const uint8_t *img, int largeur, int hauteur, double *c)
 {
     uint64_t h[LOT02_NIVEAUX];
@@ -166,7 +166,7 @@ int histogramme_cumule(const uint8_t *img, int largeur, int hauteur, double *c)
 
 /* ---------- egalisation globale ---------- */
 
-/* Cours 02, egalisation : f'(x, y) = C(f(x, y)) * 255. */
+/* Cours 02, p.20, etape 4 : f'(x, y) = C(f(x, y)) * 255. */
 int egalisation(const uint8_t *img, int largeur, int hauteur, uint8_t *sortie)
 {
     double c[LOT02_NIVEAUX];
@@ -191,6 +191,7 @@ int egalisation(const uint8_t *img, int largeur, int hauteur, uint8_t *sortie)
 /* ---------- egalisation locale ---------- */
 
 /*
+ * Cours 02, p.23 : egalisation locale sur une fenetre (7x7 dans le cours) autour de chaque pixel.
  * Pour chaque ligne, l'histogramme de la fenetre glisse de gauche a droite :
  * on retire la colonne qui sort et on ajoute celle qui entre (O(taille) par pixel
  * au lieu de O(taille^2)). Les coordonnees hors image sont ramenees au bord.
@@ -254,7 +255,10 @@ int egalisation_locale(const uint8_t *img, int largeur, int hauteur, int taille,
 
 /* ---------- specification d'histogramme ---------- */
 
-/* Cours 02, specification : k -> plus petit j tel que C_cible(j) >= C_src(k). */
+/*
+ * Specification : k -> plus petit j tel que C_cible(j) >= C_src(k).
+ * Pas de formule dans le cours (simple mention p.15) : methode de Gonzalez et Woods.
+ */
 int specification_histogramme(const uint8_t *img, int largeur, int hauteur,
                               const double *cible, uint8_t *sortie)
 {
