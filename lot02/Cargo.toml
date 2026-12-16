@@ -1,9 +1,0 @@
-[package]
-name = "lot02"
-version = "0.1.0"
-edition = "2021"
-description = "Lot 02 - Ch2 : histogrammes et statistiques d'une image (Rust, sans dépendance)"
-publish = false
-rust-version = "1.87"
-
-[dependencies]
