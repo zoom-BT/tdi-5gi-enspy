@@ -4,16 +4,20 @@ on:
   push:
     branches: [main, develop]
 jobs:
-  tests:
+  tests-c:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: pip install -e ".[dev]"
-      - run: ruff check src tests
-      - name: Interdire les bibliothèques de traitement d'images dans src/
-        run: |
-          ! grep -rnE "^\s*(import|from)\s+(cv2|skimage|scipy)" src/
-          ! grep -rn "np.fft" src/timg/ch04_fourier/fft.py
-      - run: pytest -q --cov=timg
+      - name: Lot 02
+        run: make -C lot02 test
+      - name: Lot 07
+        run: make -C lot07 test
+      - name: Lot 03
+        run: make -f lot03.mk test
+  tests-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Lot 09
+        run: cargo test --manifest-path traitement_image_ws/Cargo.toml
