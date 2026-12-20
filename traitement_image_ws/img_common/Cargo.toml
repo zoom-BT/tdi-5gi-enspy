@@ -1,0 +1,15 @@
+[package]
+name = "img_common"
+version = "0.1.0"
+edition = "2024"
+
+
+[dependencies]
+
+image = { workspace = true }
+# Trace de graphiques (histogramme). Fonctionnalites minimales :
+# - bitmap_backend/bitmap_encoder : sortie PNG
+# - histogram, line_series : series utilisees
+# - ab_glyph : rendu de texte avec une police embarquee (pas besoin de
+#   fontconfig/freetype installes sur le systeme)
+plotters = { version = "0.3.7", default-features = false, features = ["bitmap_backend", "bitmap_encoder", "histogram", "line_series", "ab_glyph"] }
