@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "img_common",
+    "seuillage_rs",
+    "kmeans_rs",
+    "croissance_regions_rs",
+    "menu_rs",
+]
+
+[workspace.dependencies]
+image = "0.25"
