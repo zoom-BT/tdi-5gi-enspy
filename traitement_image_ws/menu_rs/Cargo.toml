@@ -1,0 +1,11 @@
+[package]
+name = "menu_rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+image = { workspace = true }
+img_common            = { path = "../img_common" }
+seuillage_rs          = { path = "../seuillage_rs" }
+kmeans_rs             = { path = "../kmeans_rs" }
+croissance_regions_rs = { path = "../croissance_regions_rs" }
